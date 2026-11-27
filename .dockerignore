@@ -1,0 +1,15 @@
+.git
+.github
+.vscode
+.venv
+venv
+__pycache__
+*.pyc
+.env
+.env.*
+!.env.example
+logs/
+*.log
+*.ps1
+docker-compose.yml
+Dockerfile
