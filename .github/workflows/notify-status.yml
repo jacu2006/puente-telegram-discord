@@ -208,10 +208,13 @@ jobs:
               exit 0
             fi
 
+            DISCORD_DESC="$(printf '**Rama:** `%s` | **Commit:** `%s` | **Autor:** %s\n> %s' \
+              "$BRANCH" "$SHORT_SHA" "$AUTHOR" "$FIRST_LINE_MSG")"
+
             PAYLOAD="$(jq -n \
               --arg title "✅ Build OK — ${REPO_NAME}" \
               --arg url "$LOG_URL" \
-              --arg desc "**Rama:** \`${BRANCH}\` | **Commit:** \`${SHORT_SHA}\` | **Autor:** ${AUTHOR}\n> ${FIRST_LINE_MSG}" \
+              --arg desc "$DISCORD_DESC" \
               --arg footer "Workflow: ${WF_LABEL}" \
               '{
                 embeds: [{
